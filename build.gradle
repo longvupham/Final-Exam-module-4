@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'com.codegym'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    junitVersion = '5.10.2'
+    springVersion = '6.1.8'
+    springDataVersion = '3.3.0'
+    thymeleafVersion = '3.1.2.RELEASE'
+}
+
+sourceCompatibility = '21'
+targetCompatibility = '21'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // Servlet API (provided by container)
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
+
+    // Spring MVC
+    implementation "org.springframework:spring-webmvc:${springVersion}"
+    implementation "org.springframework:spring-context:${springVersion}"
+    implementation "org.springframework:spring-orm:${springVersion}"
+
+    // Spring Data JPA
+    implementation "org.springframework.data:spring-data-jpa:${springDataVersion}"
+
+    // Thymeleaf
+    implementation "org.thymeleaf:thymeleaf:${thymeleafVersion}"
+    implementation "org.thymeleaf:thymeleaf-spring6:${thymeleafVersion}"
+
+    // Validation (Jakarta)
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.3.Final'
+
+    // JPA + Hibernate (Jakarta)
+    implementation 'org.hibernate.orm:hibernate-core:6.5.2.Final'
+
+    // MySQL Driver (mới)
+    implementation 'com.mysql:mysql-connector-j:8.0.33'
+
+    // EL implementation (Jakarta)
+    implementation 'org.glassfish:jakarta.el:4.0.2'
+
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+}
+
+test {
+    useJUnitPlatform()
+}

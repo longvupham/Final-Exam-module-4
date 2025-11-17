@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{promotion.list.title}">Promotion list</title>
+</head>
+<body th:replace="~{layout :: layout(~{::pageContent})}">
+<main class="container my-4" th:fragment="pageContent">
+
+    <div class="mb-4">
+        <h1 class="mb-3" th:text="#{promotion.list.title}">Promotion list</h1>
+
+        <!-- form search -->
+        <form th:action="@{/promotion}" method="get" class="row g-2 align-items-end">
+
+            <!-- tittle -->
+            <div class="col-md-4">
+                <label class="form-label" for="titleInput" th:text="#{promotion.title}">Title</label>
+                <input id="titleInput"
+                       type="text"
+                       class="form-control"
+                       name="title"
+                       placeholder="Nhập tiêu đề khuyến mãi"
+                       th:value="${title}">
+            </div>
+
+            <!-- discount -->
+            <div class="col-md-3">
+                <label class="form-label" for="discountInput">Mức giảm từ (VND)</label>
+                <input id="discountInput"
+                       type="number"
+                       step="1000"
+                       min="0"
+                       class="form-control"
+                       name="discount"
+                       placeholder="Ví dụ: 100000"
+                       th:value="${discount}">
+            </div>
+
+            <!-- start day -->
+            <div class="col-md-2">
+                <label class="form-label" for="startDateInput"
+                       th:text="#{promotion.startDate}">Start date</label>
+                <input id="startDateInput"
+                       type="date"
+                       class="form-control"
+                       name="startDate"
+                       th:value="${startDate}">
+            </div>
+
+            <!-- end day -->
+            <div class="col-md-2">
+                <label class="form-label" for="endDateInput"
+                       th:text="#{promotion.endDate}">End date</label>
+                <input id="endDateInput"
+                       type="date"
+                       class="form-control"
+                       name="endDate"
+                       th:value="${endDate}">
+            </div>
+
+            <!-- search button -->
+            <div class="col-md-1 d-grid">
+                <label class="form-label d-none d-md-block">&nbsp;</label>
+                <button class="btn btn-primary" type="submit">
+                    <span th:text="#{button.search}">Search</span>
+                </button>
+            </div>
+        </form>
+
+        <!-- thông báo tìm nếu có -->
+        <div th:if="${discountError}" class="alert alert-warning py-2 mt-3">
+            <span th:text="${discountError}"></span>
+        </div>
+        <div th:if="${dateError}" class="alert alert-warning py-2 mt-2">
+            <span th:text="${dateError}"></span>
+        </div>
+    </div>
+
+
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+        <tr>
+            <th th:text="#{promotion.id}">ID</th>
+            <th th:text="#{promotion.title}">Title</th>
+            <th th:text="#{promotion.startDate}">Start date</th>
+            <th th:text="#{promotion.endDate}">End date</th>
+            <th th:text="#{promotion.discount}">Discount (VND)</th>
+            <th th:text="#{promotion.detail}">Detail</th>
+            <th th:text="#{promotion.action}" style="width: 180px">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p, stat : ${promotions}">
+            <td th:text="${stat.index + 1}">1</td>
+            <td th:text="${p.title}">Title</td>
+            <td th:text="${p.startDate}">2025-01-01</td>
+            <td th:text="${p.endDate}">2025-01-10</td>
+            <td th:text="${#numbers.formatDecimal(p.discount, 0, 'COMMA', 0, 'POINT')}">100000</td>
+            <td th:text="${p.detail}">Detail</td>
+            <td>
+
+                <a class="btn btn-sm btn-outline-primary"
+                   th:href="@{/promotion/{id}/edit(id=${p.id})}">
+                    Edit
+                </a>
+
+
+                <a class="btn btn-sm btn-outline-danger"
+                   th:href="@{/promotion/{id}/delete(id=${p.id})}"
+                   onclick="return confirm('Bạn chắc chắn muốn xóa khuyến mãi này?');">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</main>
+</body>
+</html>

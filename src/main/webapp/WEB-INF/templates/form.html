@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::pageContent})}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${promotion.id} == null ? #{promotion.form.createTitle} : #{promotion.form.editTitle}">
+        Form khuyến mãi
+    </title>
+</head>
+
+<body>
+<main class="container my-4" th:fragment="pageContent">
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="mb-4"
+                th:text="${promotion.id} == null ? #{promotion.form.createTitle} : #{promotion.form.editTitle}">
+                Form khuyến mãi
+            </h2>
+
+            <!-- form tạo mới -->
+            <form th:if="${promotion.id} == null"
+                  method="post"
+                  th:object="${promotion}"
+                  th:action="@{/promotion/new}">
+
+                <!-- tiêu đề -->
+                <div class="mb-3">
+                    <label for="titleCreate" class="form-label"
+                           th:text="#{promotion.title}">Tiêu đề</label>
+                    <input id="titleCreate" type="text" class="form-control"
+                           th:field="*{title}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('title')}"
+                         th:errors="*{title}"></div>
+                </div>
+
+                <!-- start day -->
+                <div class="mb-3">
+                    <label for="startDateCreate" class="form-label"
+                           th:text="#{promotion.startDate}">Ngày bắt đầu</label>
+                    <input id="startDateCreate" type="date" class="form-control"
+                           th:field="*{startDate}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('startDate')}"
+                         th:errors="*{startDate}"></div>
+                </div>
+
+                <!-- end day -->
+                <div class="mb-3">
+                    <label for="endDateCreate" class="form-label"
+                           th:text="#{promotion.endDate}">Ngày kết thúc</label>
+                    <input id="endDateCreate" type="date" class="form-control"
+                           th:field="*{endDate}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('endDate')}"
+                         th:errors="*{endDate}"></div>
+                </div>
+
+                <!-- discount -->
+                <div class="mb-3">
+                    <label for="discountCreate" class="form-label"
+                           th:text="#{promotion.discount}">Mức giảm</label>
+                    <input id="discountCreate" type="number" step="1000" min="0"
+                           class="form-control"
+                           th:field="*{discount}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('discount')}"
+                         th:errors="*{discount}"></div>
+                </div>
+
+                <!-- detail -->
+                <div class="mb-3">
+                    <label for="detailCreate" class="form-label"
+                           th:text="#{promotion.detail}">Chi tiết</label>
+                    <textarea id="detailCreate" rows="3" class="form-control"
+                              th:field="*{detail}"></textarea>
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('detail')}"
+                         th:errors="*{detail}"></div>
+                </div>
+
+                <!-- button -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <span th:text="#{button.save}">Lưu</span>
+                    </button>
+
+                    <a th:href="@{/promotion}" class="btn btn-secondary"
+                       th:text="#{button.cancel}">Hủy</a>
+                </div>
+            </form>
+
+            <!-- form sửa -->
+            <form th:if="${promotion.id} != null"
+                  method="post"
+                  th:object="${promotion}"
+                  th:action="@{/promotion/{id}/edit(id=${promotion.id})}">
+
+                <!-- tiêu đề -->
+                <div class="mb-3">
+                    <label for="titleEdit" class="form-label"
+                           th:text="#{promotion.title}">Tiêu đề</label>
+                    <input id="titleEdit" type="text" class="form-control"
+                           th:field="*{title}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('title')}"
+                         th:errors="*{title}"></div>
+                </div>
+
+                <!-- start day -->
+                <div class="mb-3">
+                    <label for="startDateEdit" class="form-label"
+                           th:text="#{promotion.startDate}">Ngày bắt đầu</label>
+                    <input id="startDateEdit" type="date" class="form-control"
+                           th:field="*{startDate}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('startDate')}"
+                         th:errors="*{startDate}"></div>
+                </div>
+
+                <!-- end day -->
+                <div class="mb-3">
+                    <label for="endDateEdit" class="form-label"
+                           th:text="#{promotion.endDate}">Ngày kết thúc</label>
+                    <input id="endDateEdit" type="date" class="form-control"
+                           th:field="*{endDate}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('endDate')}"
+                         th:errors="*{endDate}"></div>
+                </div>
+
+                <!-- discount -->
+                <div class="mb-3">
+                    <label for="discountEdit" class="form-label"
+                           th:text="#{promotion.discount}">Mức giảm</label>
+                    <input id="discountEdit" type="number" step="1000" min="0"
+                           class="form-control"
+                           th:field="*{discount}">
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('discount')}"
+                         th:errors="*{discount}"></div>
+                </div>
+
+                <!-- detail -->
+                <div class="mb-3">
+                    <label for="detailEdit" class="form-label"
+                           th:text="#{promotion.detail}">Chi tiết</label>
+                    <textarea id="detailEdit" rows="3" class="form-control"
+                              th:field="*{detail}"></textarea>
+                    <div class="text-danger small"
+                         th:if="${#fields.hasErrors('detail')}"
+                         th:errors="*{detail}"></div>
+                </div>
+
+                <!-- button -->
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary me-2">
+                        <span th:text="#{button.update}">Cập nhật</span>
+                    </button>
+
+                    <a th:href="@{/promotion}" class="btn btn-secondary"
+                       th:text="#{button.cancel}">Hủy</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</main>
+</body>
+</html>
